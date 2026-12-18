@@ -6,6 +6,7 @@ use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -14,6 +15,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Seeding is for local development only. It must never touch a
+        // production database (real users, receipts and billing data).
+        if (app()->isProduction()) {
+            throw new RuntimeException('Refusing to run seeders in the production environment.');
+        }
+
         User::firstOrCreate(
             ['email' => 'info@arsus.nl'],
             [

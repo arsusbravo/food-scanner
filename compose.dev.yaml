@@ -1,0 +1,114 @@
+# LOCAL DEVELOPMENT stack: app + Vite (hot reload) + MySQL 8.4.
+#
+#   docker compose -f compose.dev.yaml up -d --build
+#   docker compose -f compose.dev.yaml exec app composer install      (first run)
+#   docker compose -f compose.dev.yaml exec app php artisan migrate
+#   open http://localhost:8480
+#   docker compose -f compose.dev.yaml down            (add -v to drop the dev DB)
+#
+# Runs under its own project name, so it never touches production containers or
+# volumes. Laravel Herd keeps working as before: this file does not change .env,
+# Herd's database or your host node_modules (a named volume shadows them).
+#
+# Notes
+#  - The project folder is bind-mounted, so edits show up immediately. Your
+#    existing .env is still read for API keys; only DB_*, APP_URL and APP_ENV are
+#    overridden below.
+#  - While the vite container runs it writes public/hot (Vite does that for any
+#    dev server, also "npm run dev" on the host) and removes it when stopped. If
+#    the container is killed hard and Herd then loads assets from a dead server,
+#    delete public/hot.
+#  - Host ports are configurable: DEV_APP_PORT (8480), DEV_VITE_PORT (5174),
+#    DEV_DB_PORT (33306). Defaults avoid Herd (80/443), host Vite (5173) and a
+#    local MySQL (3306).
+
+name: kitchenlog-dev
+
+x-dev-image: &dev-image
+  build:
+    context: .
+    target: dev
+
+x-dev-app-env: &dev-app-env
+  APP_ENV: local
+  APP_DEBUG: "true"
+  APP_URL: http://localhost:${DEV_APP_PORT:-8480}
+  DB_CONNECTION: mysql
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_DATABASE: kitchenlog
+  DB_USERNAME: kitchenlog
+  DB_PASSWORD: kitchenlog-dev
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: sync
+  MAIL_MAILER: log
+  LOG_CHANNEL: stderr
+
+services:
+  app:
+    <<: *dev-image
+    image: kitchenlog-dev-app
+    ports:
+      - "${DEV_APP_PORT:-8480}:8080"
+    environment:
+      <<: *dev-app-env
+      AUTORUN_ENABLED: "false"
+      PHP_OPCACHE_ENABLE: "0"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  vite:
+    <<: *dev-image
+    image: kitchenlog-dev-app
+    # Wayfinder runs "php artisan wayfinder:generate", so this container needs PHP
+    # and a vendor/ directory (run composer install in the app container first).
+    init: true
+    command:
+      - sh
+      - -c
+      - |
+        [ -d node_modules/.bin ] || npm ci --no-audit --no-fund
+        # Remove public/hot when the container stops, so Herd (same folder) never
+        # points at a dev server that is no longer running.
+        # (The serversideup base image stops containers with SIGQUIT.)
+        trap 'kill $$(jobs -p) 2>/dev/null; rm -f public/hot' TERM INT QUIT
+        ./node_modules/.bin/vite &
+        wait $$!
+        rm -f public/hot
+    ports:
+      - "${DEV_VITE_PORT:-5174}:${DEV_VITE_PORT:-5174}"
+    environment:
+      <<: *dev-app-env
+      # laravel-vite-plugin's container mode (it is not tied to Sail): listen on
+      # 0.0.0.0, take the port from VITE_PORT and write http://localhost:<port>
+      # into public/hot, so the browser on your machine can reach the dev server.
+      LARAVEL_SAIL: "1"
+      VITE_PORT: "${DEV_VITE_PORT:-5174}"
+    volumes:
+      - .:/var/www/html
+      - node_modules:/var/www/html/node_modules
+
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "${DEV_DB_PORT:-33306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root-dev
+      MYSQL_DATABASE: kitchenlog
+      MYSQL_USER: kitchenlog
+      MYSQL_PASSWORD: kitchenlog-dev
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot-dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql:
+  node_modules:

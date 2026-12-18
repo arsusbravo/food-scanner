@@ -3,6 +3,7 @@
 /node_modules
 /public/hot
 /public/storage
+/public/build
 /storage/*.key
 /storage/pail
 /resources/js/actions
@@ -10,9 +11,17 @@
 /resources/js/wayfinder
 /vendor
 .DS_Store
+# Environment files: only the two templates are committed
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+!.env.production.example
+
+# Data exports and databases must never be committed
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
 .phpactor.json
 .phpunit.result.cache
 Homestead.json

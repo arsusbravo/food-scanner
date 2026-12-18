@@ -1,0 +1,69 @@
+# PRODUCTION compose file.
+#
+# Deployed with:  cd /srv/apps/<SITE> && docker compose up -d --build
+#
+# Needs a .env next to this file (copy .env.production.example). Compose reads
+# SITE and DOMAIN from it for the image name and the Traefik rule, and the app
+# container receives every variable in it via env_file.
+#
+# Do NOT add compose.yaml or compose.override.yml to the repo: the deploy script
+# writes its own override on the server. Local development: compose.dev.yaml.
+#
+# Not included on purpose, because the code does not use them:
+#   - queue worker: nothing implements ShouldQueue and no job is dispatched
+#     (mails are sent synchronously), so QUEUE_CONNECTION=sync.
+#   - scheduler: routes/console.php and the Console kernel define no schedule.
+# If you add queued jobs or scheduled tasks later, add a "queue" and a
+# "scheduler" service with the same image, pull_policy: never and
+# command: ["php", "artisan", "queue:work"] / ["php", "artisan", "schedule:work"].
+
+services:
+  app:
+    image: ${SITE}:latest
+    build:
+      context: .
+      args:
+        # resources/js/app.ts reads VITE_APP_NAME at build time.
+        VITE_APP_NAME: ${APP_NAME:-KitchenLog}
+    env_file: .env
+    environment:
+      # serversideup/php: run "php artisan migrate --force" (pending migrations
+      # only), storage:link and the config/route/view caches on every start.
+      AUTORUN_ENABLED: "true"
+      PHP_OPCACHE_ENABLE: "1"
+    restart: unless-stopped
+    # No published ports: Traefik reaches the container on the proxy network.
+    networks:
+      - proxy
+      - db
+    volumes:
+      # Receipt images and other user files (Laravel "local" disk).
+      - storage:/var/www/html/storage/app
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.${SITE}.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.${SITE}.entrypoints=websecure
+      - traefik.http.routers.${SITE}.tls=true
+      - traefik.http.routers.${SITE}.tls.certresolver=le
+      - traefik.http.services.${SITE}.loadbalancer.server.port=8080
+
+networks:
+  proxy:
+    external: true
+  db:
+    external: true
+
+volumes:
+  storage:

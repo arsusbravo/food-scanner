@@ -1,0 +1,56 @@
+# Version control / CI
+.git
+.github
+.gitignore
+.gitattributes
+
+# Secrets and data. Nothing in here may end up inside an image.
+# (patterns start with **/ because a bare *.sql only matches the context root)
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.production.example
+**/*.sql
+**/*.sql.gz
+**/*.sqlite
+**/*.sqlite3
+**/*.pem
+**/*.key
+
+# Dependencies and build output are produced inside the image
+node_modules
+vendor
+public/build
+public/hot
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
+
+# Tests, tooling, editor files
+tests
+.phpunit.cache
+.phpunit.result.cache
+.claude
+.cursor
+.idea
+.vscode
+.fleet
+.nova
+.zed
+**/.DS_Store
+AGENTS.md
+boost.json
+*.md
+
+# Runtime state: logs, caches, uploaded user files. Never baked into the image.
+storage
+bootstrap/cache/*.php
+bootstrap/ssr
+npm-debug.log
+yarn-error.log
+
+# Docker files themselves
+Dockerfile
+compose.yml
+compose.dev.yaml
+.dockerignore
