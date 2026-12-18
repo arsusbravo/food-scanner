@@ -57,13 +57,13 @@ function generate() {
 
 function exportCsv() {
     exporting.value = 'csv';
-    window.location.href = `/waste/report/csv?date_from=${dateFrom.value}&date_to=${dateTo.value}`;
+    window.location.href = `/app/report/csv?date_from=${dateFrom.value}&date_to=${dateTo.value}`;
     setTimeout(() => { exporting.value = null; }, 3000);
 }
 
 function exportPdf() {
     exporting.value = 'pdf';
-    window.location.href = `/waste/report/pdf?date_from=${dateFrom.value}&date_to=${dateTo.value}`;
+    window.location.href = `/app/report/pdf?date_from=${dateFrom.value}&date_to=${dateTo.value}`;
     setTimeout(() => { exporting.value = null; }, 3000);
 }
 
@@ -138,7 +138,7 @@ const CATEGORY_BADGE: Record<WasteCategory, string> = {
 
 <Link
                 v-if="totalCost === null"
-                href="/waste/settings#cost-per-kg"
+                href="/app/settings#cost-per-kg"
                 class="flex items-center justify-between rounded-2xl p-4 text-sm font-semibold"
                 style="background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;"
             >
@@ -270,7 +270,7 @@ const CATEGORY_BADGE: Record<WasteCategory, string> = {
                     <Zap style="width: 15px; height: 15px;" />
                     {{ $t('report.upgrade_for_exports') }}
                 </a>
-                <a v-if="exportQuotaReached" href="/waste/contact/new" class="block text-center text-xs font-semibold" style="color:#059669;">{{ $t('report.contact_question') }}</a>
+                <a v-if="exportQuotaReached" href="/app/contact/new" class="block text-center text-xs font-semibold" style="color:#059669;">{{ $t('report.contact_question') }}</a>
 
                 <div class="flex gap-3">
                     <button
@@ -296,7 +296,7 @@ const CATEGORY_BADGE: Record<WasteCategory, string> = {
                 </div>
 
                 <!-- Feedback link after export -->
-                <a href="/waste/contact/new" class="block text-center text-xs mt-3" style="color:#94a3b8;">{{ $t('report.feedback') }}</a>
+                <a href="/app/contact/new" class="block text-center text-xs mt-3" style="color:#94a3b8;">{{ $t('report.feedback') }}</a>
             </div>
 
         </template>

@@ -102,10 +102,10 @@ async function analyse() {
         reader.readAsDataURL(compressed);
     });
 
-    console.log('[AIScan] sending request', { base64Length: base64.length, url: '/waste/ai-scan' });
+    console.log('[AIScan] sending request', { base64Length: base64.length, url: '/app/ai-scan' });
 
     try {
-        const res = await csrfFetch('/waste/ai-scan', {
+        const res = await csrfFetch('/app/ai-scan', {
             method: 'POST',
             headers: {
                 'Accept': 'application/json',
@@ -157,7 +157,7 @@ function retake() {
 }
 
 function save() {
-    saveForm.post(entriesStore().url, { onSuccess: () => router.visit('/waste/entries') });
+    saveForm.post(entriesStore().url, { onSuccess: () => router.visit('/app/entries') });
 }
 
 const CONFIDENCE_STYLES: Record<'high' | 'medium' | 'low', string> = {
@@ -245,7 +245,7 @@ const CONFIDENCE_STYLES: Record<'high' | 'medium' | 'low', string> = {
                         class="inline-flex items-center justify-center gap-2 w-full h-11 rounded-xl font-semibold text-sm text-white no-underline mb-2"
                         style="background: linear-gradient(135deg, #0284c7, #0ea5e9); box-shadow: 0 4px 14px rgba(2,132,199,0.3);"
                     >{{ $t('ai_scan.upgrade_pro') }}</a>
-                    <a href="/waste/contact/new" class="block text-xs font-semibold" style="color:#059669;">{{ $t('ai_scan.contact_question') }}</a>
+                    <a href="/app/contact/new" class="block text-xs font-semibold" style="color:#059669;">{{ $t('ai_scan.contact_question') }}</a>
                 </div>
                 <button
                     v-else
@@ -355,7 +355,7 @@ const CONFIDENCE_STYLES: Record<'high' | 'medium' | 'low', string> = {
                 </form>
 
                 <!-- Feedback nudge -->
-                <a href="/waste/contact/new" class="block text-center text-xs mt-4" style="color:#94a3b8;">{{ $t('ai_scan.feedback') }}</a>
+                <a href="/app/contact/new" class="block text-center text-xs mt-4" style="color:#94a3b8;">{{ $t('ai_scan.feedback') }}</a>
             </div>
         </div>
     </div>

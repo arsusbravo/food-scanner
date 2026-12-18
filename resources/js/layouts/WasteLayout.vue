@@ -57,17 +57,17 @@ function selectLocale(code: SupportedLocale) {
 type NavItem = { label: string; icon: typeof House; href: string; match: string[] };
 
 const navItems: NavItem[] = [
-    { label: 'Home',     icon: House,   href: '/waste',          match: ['/waste'] },
-    { label: 'Receipts', icon: Receipt, href: '/waste/receipts', match: ['/waste/receipts'] },
-    { label: 'Dishes',   icon: ChefHat, href: '/waste/dishes',   match: ['/waste/dishes'] },
+    { label: 'Home',     icon: House,   href: '/app',          match: ['/app'] },
+    { label: 'Receipts', icon: Receipt, href: '/app/receipts', match: ['/app/receipts'] },
+    { label: 'Dishes',   icon: ChefHat, href: '/app/dishes',   match: ['/app/dishes'] },
     // The AI scan page is reached from the Waste page, so it belongs to this tab.
-    { label: 'Waste',    icon: Trash2,  href: '/waste/entries',  match: ['/waste/entries', '/waste/ai-scan'] },
+    { label: 'Waste',    icon: Trash2,  href: '/app/entries',  match: ['/app/entries', '/app/ai-scan'] },
 ];
 
 // Reports and Insights live behind the "Others" button, which opens a small menu.
 const reportItems: NavItem[] = [
-    { label: 'Reports',  icon: FileBarChart2, href: '/waste/report/purchases', match: ['/waste/report'] },
-    { label: 'Insights', icon: Lightbulb,     href: '/waste/insights',         match: ['/waste/insights'] },
+    { label: 'Reports',  icon: FileBarChart2, href: '/app/report/purchases', match: ['/app/report'] },
+    { label: 'Insights', icon: Lightbulb,     href: '/app/insights',         match: ['/app/insights'] },
 ];
 
 const reportsOpen = ref(false);
@@ -79,8 +79,8 @@ watch(url, () => {
 function isActive(item: NavItem) {
     const path = url.value.split('?')[0];
 
-    if (item.href === '/waste') {
-        return path === '/waste';
+    if (item.href === '/app') {
+        return path === '/app';
     }
 
     return item.match.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
@@ -183,7 +183,7 @@ const reportsActive = computed(() => reportItems.some((item) => isActive(item)))
 
                             <!-- Settings -->
                             <Link
-                                href="/waste/settings"
+                                href="/app/settings"
                                 class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-left transition-colors"
                                 style="color: #475569; display: flex;"
                                 @click="avatarOpen = false"
@@ -209,7 +209,7 @@ const reportsActive = computed(() => reportItems.some((item) => isActive(item)))
                             <!-- Support — Pro only -->
                             <Link
                                 v-if="isPro"
-                                href="/waste/contact"
+                                href="/app/contact"
                                 class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-left transition-colors"
                                 style="color: #475569; display: flex; border-top: 1px solid #f1f5f9;"
                                 @click="avatarOpen = false"

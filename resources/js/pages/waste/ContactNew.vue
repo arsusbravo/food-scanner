@@ -16,7 +16,7 @@ const SUBJECTS = computed(() => [
 const form = useForm({ subject: 'question', body: '' });
 
 function send() {
-    form.post('/waste/contact');
+    form.post('/app/contact');
 }
 </script>
 
@@ -26,7 +26,7 @@ function send() {
     <div style="max-width: 600px; margin: 0 auto; padding: 24px 16px 32px;">
 
         <!-- Back -->
-        <Link href="/waste/contact" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #059669; text-decoration: none; margin-bottom: 20px;">
+        <Link href="/app/contact" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #059669; text-decoration: none; margin-bottom: 20px;">
             <ArrowLeft style="width: 15px; height: 15px;" />
             {{ t('contact.back') }}
         </Link>

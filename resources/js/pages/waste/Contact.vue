@@ -49,7 +49,7 @@ function fmtDate(d: string): string {
                 <p style="font-size: 13px; color: #64748b; margin: 0;">{{ t('contact.subtitle') }}</p>
             </div>
             <Link
-                href="/waste/contact/new"
+                href="/app/contact/new"
                 style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 12px; background: #059669; color: white; font-size: 13px; font-weight: 700; text-decoration: none;"
             >
                 <Plus style="width: 16px; height: 16px;" />
@@ -72,7 +72,7 @@ function fmtDate(d: string): string {
             <Link
                 v-for="conv in conversations"
                 :key="conv.id"
-                :href="`/waste/contact/${conv.id}`"
+                :href="`/app/contact/${conv.id}`"
                 style="display: block; background: white; border-radius: 16px; padding: 16px; border: 1.5px solid; text-decoration: none; transition: box-shadow 0.15s;"
                 :style="conv.unread ? 'border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.08);' : 'border-color: #f1f5f9;'"
             >

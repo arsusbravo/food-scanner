@@ -11,7 +11,7 @@ class EnsureAdmin
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->isAdmin()) {
-            return redirect('/waste');
+            return redirect('/app');
         }
 
         return $next($request);

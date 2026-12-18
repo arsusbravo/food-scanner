@@ -46,7 +46,7 @@
 
         @auth
             {{-- Logged-in user is already past the free signup — send them into the app --}}
-            <a href="{{ url('/waste') }}" style="display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: white; color: #059669; font-size: 15px; font-weight: 700; border: 2px solid #d1fae5; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <a href="{{ url('/app') }}" style="display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 14px; background: white; color: #059669; font-size: 15px; font-weight: 700; border: 2px solid #d1fae5; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                 {{ __('prices.cta_open_app') }}
             </a>
         @else

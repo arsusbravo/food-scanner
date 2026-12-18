@@ -146,7 +146,7 @@ const selectMd = 'width:100%;height:44px;border-radius:12px;border:1.5px solid #
         <!-- Header -->
         <div class="flex items-center gap-3">
             <button
-                @click="$inertia.visit('/waste')"
+                @click="$inertia.visit('/app')"
                 class="size-9 rounded-xl border flex items-center justify-center shrink-0 transition-colors hover:bg-slate-100"
                 style="background:white;border-color:#e2e8f0;"
             >

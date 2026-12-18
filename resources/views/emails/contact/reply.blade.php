@@ -11,7 +11,7 @@ Our support team replied to your **{{ ucfirst($conversation->subject) }}** messa
 
 ---
 
-<x-mail::button :url="url('/waste/contact/' . $conversation->id)">
+<x-mail::button :url="url('/app/contact/' . $conversation->id)">
 View conversation & reply
 </x-mail::button>
 

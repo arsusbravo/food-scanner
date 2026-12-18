@@ -16,20 +16,23 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(LoginResponseContract::class, function () {
-            return new class implements LoginResponseContract {
+            return new class implements LoginResponseContract
+            {
                 public function toResponse($request)
                 {
-                    $home = $request->user()?->isAdmin() ? '/dashboard' : '/waste';
+                    $home = $request->user()?->isAdmin() ? '/dashboard' : '/app';
+
                     return redirect()->intended($home);
                 }
             };
         });
 
         $this->app->singleton(RegisterResponseContract::class, function () {
-            return new class implements RegisterResponseContract {
+            return new class implements RegisterResponseContract
+            {
                 public function toResponse($request)
                 {
-                    return redirect('/waste');
+                    return redirect('/app');
                 }
             };
         });

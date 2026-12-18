@@ -225,7 +225,7 @@ function insightIcon(insight: Insight) {
             style="box-shadow: 0 2px 12px rgba(0,0,0,0.05);"
         >
             {{ $t('purchases.no_receipts_month') }}
-            <Link href="/waste/receipts" class="block mt-2 font-bold" style="color: #059669;">{{ $t('receipts.title') }} →</Link>
+            <Link href="/app/receipts" class="block mt-2 font-bold" style="color: #059669;">{{ $t('receipts.title') }} →</Link>
         </div>
 
         <template v-else>
@@ -329,7 +329,7 @@ function insightIcon(insight: Insight) {
                         · {{ formatMoney(costByCategory[topCostCategory], currency) }}
                     </p>
                 </template>
-                <Link v-else href="/waste/settings#cost-per-kg" class="flex items-center justify-between text-sm font-semibold" style="color:#059669;">
+                <Link v-else href="/app/settings#cost-per-kg" class="flex items-center justify-between text-sm font-semibold" style="color:#059669;">
                     {{ $t('cost.set_prices') }}
                     <span class="text-xs font-bold px-3 py-1.5 rounded-full" style="background:#ecfdf5;">{{ $t('cost.set_prices_link') }}</span>
                 </Link>

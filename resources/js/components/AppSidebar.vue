@@ -35,7 +35,7 @@ const mainNavItems = computed<NavItem[]>(() => [
 const footerNavItems: NavItem[] = [
     {
         title: 'Kitchen App',
-        href: '/waste',
+        href: '/app',
         icon: Leaf,
     },
     {

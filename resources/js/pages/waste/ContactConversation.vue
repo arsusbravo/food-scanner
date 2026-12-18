@@ -21,7 +21,7 @@ const SUBJECT_LABELS = computed<Record<string, string>>(() => ({
 const form = useForm({ body: '' });
 
 function send() {
-    form.post(`/waste/contact/${props.conversation.id}/reply`, {
+    form.post(`/app/contact/${props.conversation.id}/reply`, {
         onSuccess: () => {
             form.reset('body');
             nextTick(() => chatEnd.value?.scrollIntoView({ behavior: 'smooth' }));
@@ -45,7 +45,7 @@ onMounted(() => nextTick(() => chatEnd.value?.scrollIntoView()));
 
         <!-- Back + subject -->
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-            <Link href="/waste/contact" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #059669; text-decoration: none;">
+            <Link href="/app/contact" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #059669; text-decoration: none;">
                 <ArrowLeft style="width: 15px; height: 15px;" />
                 {{ t('contact.back') }}
             </Link>
